@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing Hartanah Saya</title>
+<style>
+  :root { --warna: #0f766e; --bg: #f5f7f6; --teks: #1f2937; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--teks); }
+  header { background: var(--warna); color: #fff; padding: 28px 16px; text-align: center; }
+  header h1 { font-size: 1.5rem; }
+  header p { opacity: .9; margin-top: 6px; font-size: .95rem; }
+  .kawalan { max-width: 1000px; margin: 16px auto; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .kawalan input, .kawalan select { padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 1rem; background: #fff; }
+  .kawalan input { flex: 1 1 200px; }
+  .grid { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .kad { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); display: flex; flex-direction: column; }
+  .gambar { height: 180px; background: linear-gradient(135deg, #99f6e4, #5eead4); background-size: cover; background-position: center; position: relative; }
+  .tag { position: absolute; top: 10px; left: 10px; background: var(--warna); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: .8rem; font-weight: 600; }
+  .tag.sewa { background: #b45309; }
+  .info { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .harga { font-size: 1.25rem; font-weight: 700; color: var(--warna); }
+  .tajuk { font-weight: 600; }
+  .lokasi { color: #6b7280; font-size: .9rem; }
+  .ciri { display: flex; gap: 12px; font-size: .9rem; color: #374151; margin: 4px 0 8px; flex-wrap: wrap; }
+  .wa { margin-top: auto; display: block; text-align: center; background: #22c55e; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 600; }
+  .kosong { grid-column: 1/-1; text-align: center; color: #6b7280; padding: 40px 0; }
+  footer { text-align: center; color: #6b7280; font-size: .85rem; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="namaLaman"></h1>
+  <p id="tagline"></p>
+</header>
+
+<div class="kawalan">
+  <input id="cari" type="search" placeholder="Cari lokasi atau tajuk...">
+  <select id="jenis">
+    <option value="">Jual &amp; Sewa</option>
+    <option value="Jual">Jual</option>
+    <option value="Sewa">Sewa</option>
+  </select>
+</div>
+
+<main class="grid" id="senarai"></main>
+<footer id="kaki"></footer>
+
+<script>
+/* ============================================================
+   BAHAGIAN 1: TETAPAN AWAK. Ubah di sini sahaja.
+   ============================================================ */
+const TETAPAN = {
+  nama: "Maxxan Realty Sdn Bhd",         // nama awak / syarikat
+  tagline: "Muhd Saufi | Rumah impian anda bermula di sini",
+  whatsapp: "601120900041"               // nombor WhatsApp, format 60 tanpa + dan tanpa sengkang
+};
+
+/* ============================================================
+   BAHAGIAN 2: SENARAI HARTANAH. Salin satu blok { ... }
+   untuk tambah listing baru. Padam blok untuk buang listing.
+   "gambar": letak nama fail dalam folder gambar, cth "gambar/rumah1.jpg"
+   Biarkan "" kalau belum ada gambar.
+   ============================================================ */
+const HARTANAH = [
+  {
+    tajuk: "Teres 2 Tingkat, Taman Bukit Indah",
+    jenis: "Jual",
+    harga: 650000,
+    lokasi: "Johor Bahru, Johor",
+    bilik: 4, bilikAir: 3, saiz: 1800,
+    gambar: ""
+  },
+  {
+    tajuk: "Apartment Furnished Dekat KLCC",
+    jenis: "Sewa",
+    harga: 2800,
+    lokasi: "Kuala Lumpur",
+    bilik: 2, bilikAir: 2, saiz: 950,
+    gambar: ""
+  },
+  {
+    tajuk: "Rumah Semi-D Dalam Kawasan Berpagar",
+    jenis: "Jual",
+    harga: 1200000,
+    lokasi: "Shah Alam, Selangor",
+    bilik: 5, bilikAir: 4, saiz: 3200,
+    gambar: ""
+  }
+];
+
+/* ============================================================
+   BAHAGIAN 3: KOD LAMAN. Tak perlu ubah.
+   ============================================================ */
+const rm = n => "RM " + n.toLocaleString("en-MY");
+const $ = id => document.getElementById(id);
+
+$("namaLaman").textContent = TETAPAN.nama;
+$("tagline").textContent = TETAPAN.tagline;
+$("kaki").textContent = "© " + new Date().getFullYear() + " " + TETAPAN.nama;
+document.title = TETAPAN.nama + " | Listing Hartanah";
+
+function papar() {
+  const q = $("cari").value.toLowerCase().trim();
+  const j = $("jenis").value;
+  const hasil = HARTANAH.filter(h =>
+    (!j || h.jenis === j) &&
+    (!q || (h.tajuk + " " + h.lokasi).toLowerCase().includes(q))
+  );
+  $("senarai").innerHTML = hasil.length ? hasil.map(h => {
+    const mesej = encodeURIComponent("Hi, saya berminat dengan: " + h.tajuk + " (" + rm(h.harga) + (h.jenis === "Sewa" ? "/bulan" : "") + ")");
+    const bg = h.gambar ? `style="background-image:url('${h.gambar}')"` : "";
+    return `
+      <article class="kad">
+        <div class="gambar" ${bg}><span class="tag ${h.jenis === "Sewa" ? "sewa" : ""}">${h.jenis}</span></div>
+        <div class="info">
+          <div class="harga">${rm(h.harga)}${h.jenis === "Sewa" ? " / bulan" : ""}</div>
+          <div class="tajuk">${h.tajuk}</div>
+          <div class="lokasi">📍 ${h.lokasi}</div>
+          <div class="ciri"><span>🛏 ${h.bilik} bilik</span><span>🚿 ${h.bilikAir} bilik air</span><span>📐 ${h.saiz} kps</span></div>
+          <a class="wa" href="https://wa.me/${TETAPAN.whatsapp}?text=${mesej}" target="_blank" rel="noopener">Hubungi di WhatsApp</a>
+        </div>
+      </article>`;
+  }).join("") : '<div class="kosong">Tiada hartanah dijumpai.</div>';
+}
+
+$("cari").addEventListener("input", papar);
+$("jenis").addEventListener("change", papar);
+papar();
+</script>
+</body>
+</html>
