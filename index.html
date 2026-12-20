@@ -3,232 +3,598 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maxxan Realty | Listing Hartanah</title>
+<title>Maxxan Realty | Rumah untuk dijual di Klang dan Selangor</title>
+<meta name="description" content="Muhd Saufi, ejen hartanah Maxxan Realty Sdn Bhd. Rumah untuk dijual di Klang dan sekitar Selangor.">
+<meta name="theme-color" content="#f7f2e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231b3424'/%3E%3Cpath d='M7 16 16 8l9 8v8H7z' fill='none' stroke='%23f7f2e9' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --warna: #0f766e; --bg: #f5f7f6; --teks: #1f2937; }
+  :root {
+    --forest-50: #f1f5f1;
+    --forest-100: #dce7dd;
+    --forest-700: #24432f;
+    --forest-800: #1b3424;
+    --forest-900: #12251a;
+    --cream: #f7f2e9;
+    --sand: #ebe2d2;
+    --clay: #b8562f;
+    --clay-dark: #9a4423;
+    --ink: #1d1d1b;
+    --display: "Fraunces", Georgia, serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fokus: #1d4ed8;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--teks); }
-  header { background: var(--warna); color: #fff; padding: 28px 16px; text-align: center; }
-  header h1 { font-size: 1.5rem; }
-  header p { opacity: .9; margin-top: 6px; font-size: .95rem; }
-  .kawalan { max-width: 1000px; margin: 16px auto; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .kawalan input, .kawalan select { padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 1rem; background: #fff; }
-  .kawalan input { flex: 1 1 200px; }
-  .grid { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
-  .kad { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); display: flex; flex-direction: column; }
-  .gambar { height: 200px; background: linear-gradient(135deg, #99f6e4, #5eead4); position: relative; cursor: pointer; overflow: hidden; }
-  .gambar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tag { position: absolute; top: 10px; left: 10px; background: var(--warna); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: .8rem; font-weight: 600; }
-  .tag.sewa { background: #b45309; }
-  .tag.nego { left: auto; right: 10px; background: #dc2626; }
-  .bilgambar { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; padding: 3px 9px; border-radius: 12px; font-size: .78rem; }
-  .info { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .harga { font-size: 1.3rem; font-weight: 700; color: var(--warna); }
-  .harga s { font-size: .9rem; color: #9ca3af; font-weight: 400; margin-left: 6px; }
-  .tajuk { font-weight: 600; line-height: 1.35; }
-  .lokasi { color: #6b7280; font-size: .9rem; }
-  .ciri { display: flex; gap: 12px; font-size: .9rem; color: #374151; margin: 4px 0 8px; flex-wrap: wrap; }
-  .butang { margin-top: auto; display: flex; gap: 8px; }
-  .butang a, .butang button { flex: 1; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 600; font-size: .95rem; border: 0; cursor: pointer; font-family: inherit; }
-  .wa { background: #22c55e; color: #fff; }
-  .butiran { background: #e5e7eb; color: #111827; }
-  .kosong { grid-column: 1/-1; text-align: center; color: #6b7280; padding: 40px 0; }
-  footer { text-align: center; color: #6b7280; font-size: .85rem; padding: 20px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { font-family: var(--sans); background: var(--cream); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
+  .gelap :focus-visible { outline-color: #f0b48f; }
+  section[id] { scroll-margin-top: 72px; }
+  .lebar { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  .display { font-family: var(--display); font-variation-settings: "SOFT" 50, "opsz" 96; }
+  .ikon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ikon.b { width: 18px; height: 18px; }
+  .ikon.s { width: 15px; height: 15px; }
 
-  /* Tetingkap butiran */
-  #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 10; overflow-y: auto; padding: 12px; }
-  #modal.buka { display: block; }
-  .kotak { background: #fff; max-width: 720px; margin: 0 auto; border-radius: 16px; overflow: hidden; position: relative; }
-  .tutup { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(0,0,0,.65); color: #fff; border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
-  .utama { position: relative; background: #111; height: 340px; display: flex; align-items: center; justify-content: center; }
-  .utama img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.55); color: #fff; border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
-  .nav.kiri { left: 10px; } .nav.kanan { right: 10px; }
-  .thumbs { display: flex; gap: 6px; padding: 8px; overflow-x: auto; background: #f3f4f6; }
-  .thumbs img { width: 76px; height: 56px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: .6; flex: none; border: 2px solid transparent; }
-  .thumbs img.aktif { opacity: 1; border-color: var(--warna); }
-  .isi { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-  .isi h2 { font-size: 1.15rem; line-height: 1.35; }
-  .isi h3 { font-size: .95rem; margin-bottom: 6px; color: var(--warna); }
-  .isi ul { padding-left: 20px; font-size: .95rem; line-height: 1.6; }
-  .isi .wa { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 600; }
+  /* Header */
+  header.atas { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(18,37,26,.1); background: rgba(247,242,233,.88); backdrop-filter: blur(10px); }
+  header.atas .lebar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-bulat { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--forest-800); color: var(--cream); font-size: 20px; }
+  .logo-teks { font-family: var(--display); font-size: 1.25rem; letter-spacing: -.01em; color: var(--forest-900); }
+  .logo-teks b { color: var(--clay); font-weight: 400; }
+  .menu { display: none; align-items: center; gap: 32px; }
+  .menu a { font-size: .9rem; font-weight: 500; color: rgba(29,29,27,.7); text-decoration: none; }
+  .menu a:hover { color: var(--forest-900); }
+  .pil-tel { display: none; align-items: center; gap: 8px; border-radius: 999px; background: var(--forest-800); color: var(--cream); padding: 8px 16px; font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .pil-tel:hover { background: var(--forest-900); }
+  .burger { background: none; border: 0; padding: 8px; border-radius: 8px; cursor: pointer; font-size: 24px; display: grid; }
+  .menu-m { display: none; border-top: 1px solid rgba(18,37,26,.1); padding: 8px 20px 12px; }
+  .menu-m.buka { display: block; }
+  .menu-m a { display: block; padding: 12px 0; font-weight: 500; color: var(--forest-900); text-decoration: none; }
+  @media (min-width: 768px) { .menu, .pil-tel { display: flex; } .burger, .menu-m { display: none !important; } }
+
+  /* Hero */
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--forest-900); }
+  .hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(18,37,26,.88), rgba(18,37,26,.5) 55%, rgba(18,37,26,.15)); }
+  .hero .lebar { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; padding-bottom: 80px; }
+  .hero .atas-kecil { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .22em; color: rgba(247,242,233,.85); }
+  .hero h1 { margin-top: 20px; max-width: 14em; font-family: var(--display); font-variation-settings: "SOFT" 50, "opsz" 96; font-weight: 300; font-size: clamp(2.7rem, 8vw, 4.6rem); line-height: 1.05; color: var(--cream); }
+  .hero h1 em { font-style: italic; font-weight: 400; color: #f0b48f; }
+  .hero .teks { margin-top: 24px; max-width: 34em; font-size: 1.12rem; color: rgba(247,242,233,.88); }
+  .cari { margin-top: 40px; max-width: 900px; display: grid; gap: 8px; background: var(--cream); border-radius: 24px; padding: 8px; box-shadow: 0 25px 50px rgba(0,0,0,.35); }
+  .cari label { display: block; border-radius: 16px; padding: 12px 20px; cursor: pointer; }
+  .cari label:hover { background: rgba(235,226,210,.6); }
+  .cari label span { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: rgba(29,29,27,.55); }
+  .cari select { width: 100%; background: transparent; border: 0; outline: 0; font-size: .9rem; font-weight: 500; color: var(--forest-900); cursor: pointer; padding: 2px 0; }
+  .cari label:focus-within { outline: 3px solid var(--fokus); }
+  .btn-cari { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 16px; background: var(--clay); color: #fff; padding: 16px 32px; font-weight: 600; cursor: pointer; }
+  .btn-cari:hover { background: var(--clay-dark); }
+  @media (min-width: 768px) { .cari { grid-template-columns: 1fr 1fr 1fr auto; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .naik { animation: naik .8s cubic-bezier(.2,.7,.2,1) both; }
+    .n1 { animation-delay: .1s; } .n2 { animation-delay: .25s; } .n3 { animation-delay: .4s; }
+    @keyframes naik { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* Seksyen */
+  .seksyen { padding: 80px 0; }
+  .atas-seksyen { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+  .eyebrow { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--clay); }
+  h2.d { margin-top: 8px; font-family: var(--display); font-variation-settings: "SOFT" 50, "opsz" 96; font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: var(--forest-900); letter-spacing: -.01em; }
+  .bilangan { font-size: .9rem; color: rgba(29,29,27,.65); }
+  .bilangan b { color: var(--forest-900); }
+  .kosongkan { margin-left: 12px; background: none; border: 0; color: var(--clay); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Kad */
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .kad { display: block; width: 100%; text-align: left; padding: 0; border: 0; cursor: pointer; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px rgba(18,37,26,.05); transition: transform .2s, box-shadow .2s; }
+  .kad:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(18,37,26,.05), 0 20px 40px rgba(18,37,26,.12); }
+  .kad-foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--forest-700); }
+  .kad-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+  .kad:hover .kad-foto img { transform: scale(1.05); }
+  .chips { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; }
+  .chip { border-radius: 999px; padding: 4px 12px; font-size: .75rem; font-weight: 600; background: rgba(247,242,233,.95); color: var(--forest-900); }
+  .chip.clay { background: var(--clay); color: #fff; }
+  .bil-gambar { position: absolute; right: 12px; bottom: 12px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; padding: 3px 10px; font-size: .78rem; font-weight: 500; }
+  .kad-isi { padding: 20px; }
+  .lok { display: flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: rgba(29,29,27,.55); }
+  .kad h3 { margin-top: 8px; font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.25; color: var(--forest-900); }
+  .harga { margin-top: 12px; font-family: var(--display); font-size: 1.6rem; color: var(--clay); line-height: 1.1; }
+  .harga s { font-family: var(--sans); font-size: .9rem; color: rgba(29,29,27,.5); margin-left: 8px; }
+  .ciri { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(18,37,26,.1); display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .88rem; color: rgba(29,29,27,.72); }
+  .ciri span { display: flex; align-items: center; gap: 6px; }
+  .kosong { grid-column: 1 / -1; border-radius: 24px; background: rgba(235,226,210,.5); padding: 64px 24px; text-align: center; }
+  .kosong p { margin-top: 8px; font-size: .9rem; color: rgba(29,29,27,.65); }
+
+  /* Kenapa */
+  .kenapa { display: grid; gap: 56px; align-items: center; }
+  .kenapa-foto { position: relative; }
+  .kenapa-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; }
+  .lencana { position: absolute; right: -8px; bottom: -24px; max-width: 15rem; border-radius: 16px; background: var(--forest-800); color: var(--cream); padding: 20px; box-shadow: 0 25px 50px rgba(0,0,0,.3); }
+  .lencana .d { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; }
+  .lencana p:last-child { margin-top: 4px; font-size: .85rem; color: rgba(247,242,233,.75); }
+  .kenapa h2.d { max-width: 14em; }
+  .khidmat { margin-top: 40px; display: grid; gap: 28px; }
+  .khidmat > div { display: flex; gap: 16px; }
+  .khidmat .bulat { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--forest-100); color: var(--forest-800); font-size: 20px; }
+  .khidmat h3 { font-size: 1rem; font-weight: 600; color: var(--forest-900); }
+  .khidmat p { margin-top: 4px; font-size: .9rem; color: rgba(29,29,27,.68); }
+  @media (min-width: 1024px) { .kenapa { grid-template-columns: 1fr 1fr; gap: 80px; } .lencana { right: -32px; } }
+
+  /* Jual */
+  .jual { border-radius: 32px; background: var(--clay); color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 28px; }
+  .jual h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; }
+  .jual p { margin-top: 8px; max-width: 32em; color: rgba(255,255,255,.88); }
+  .btn-putih { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; border-radius: 999px; background: #fff; color: var(--clay-dark); padding: 16px 28px; font-weight: 600; text-decoration: none; }
+  .btn-putih:hover { background: var(--cream); }
+  @media (min-width: 768px) { .jual { flex-direction: row; align-items: center; justify-content: space-between; padding: 56px; } }
+
+  /* Kaki */
+  footer.kaki { background: var(--forest-900); color: rgba(247,242,233,.8); }
+  .kaki-grid { display: grid; gap: 40px; padding: 56px 20px; }
+  .kaki .logo-bulat { background: var(--cream); color: var(--forest-900); }
+  .kaki .logo-teks { color: var(--cream); }
+  .kaki p.ket { margin-top: 16px; max-width: 24em; font-size: .9rem; }
+  .kaki .reg { margin-top: 16px; font-size: .75rem; color: rgba(247,242,233,.5); }
+  .kaki h4 { margin-bottom: 16px; font-family: var(--display); font-weight: 400; font-size: 1.1rem; color: var(--cream); }
+  .kaki ul { list-style: none; display: grid; gap: 12px; font-size: .9rem; }
+  .kaki li { display: flex; gap: 8px; }
+  .kaki li .ikon { color: var(--clay); margin-top: 3px; }
+  .kaki a { text-decoration: none; }
+  .kaki a:hover { color: var(--cream); }
+  .hakcipta { border-top: 1px solid rgba(247,242,233,.1); padding: 20px; text-align: center; font-size: .75rem; color: rgba(247,242,233,.5); }
+  @media (min-width: 768px) { .kaki-grid { grid-template-columns: 2fr 1fr 1fr; } }
+
+  /* WhatsApp terapung (telefon) */
+  .terapung { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: flex; align-items: center; gap: 8px; border-radius: 999px; background: #25d366; color: #fff; padding: 14px 20px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  @media (min-width: 768px) { .terapung { display: none; } }
+
+  /* Dialog butiran */
+  dialog { width: min(1040px, calc(100% - 16px)); max-height: calc(100vh - 16px); margin: auto; padding: 0; border: 0; border-radius: 28px; overflow-y: auto; background: var(--cream); color: var(--ink); }
+  dialog::backdrop { background: rgba(18,37,26,.72); }
+  .dlg-tutup { position: sticky; top: 0; z-index: 5; height: 0; display: flex; justify-content: flex-end; }
+  .dlg-tutup button { margin: 14px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(18,37,26,.8); color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center; }
+  .dlg-dalam { padding: 20px; }
+  .galeri { display: grid; gap: 12px; }
+  .g-utama { position: relative; overflow: hidden; border-radius: 24px; background: #111; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+  .g-utama img { width: 100%; height: 100%; object-fit: cover; }
+  .g-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .g-nav.k { left: 12px; } .g-nav.r { right: 12px; }
+  .g-thumb { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; }
+  .g-thumb button { flex: none; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; opacity: .7; box-shadow: 0 0 0 2px transparent; background: none; }
+  .g-thumb button.aktif { opacity: 1; box-shadow: 0 0 0 2px var(--clay); }
+  .g-thumb img { width: 104px; aspect-ratio: 4 / 3; object-fit: cover; }
+  .butir { margin-top: 32px; display: grid; gap: 32px; }
+  .butir h2.t { margin-top: 12px; font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.12; color: var(--forest-900); }
+  .butir .lok2 { margin-top: 10px; display: flex; align-items: center; gap: 6px; color: rgba(29,29,27,.65); }
+  .butir .harga-b { margin-top: 18px; font-family: var(--display); font-size: 2.3rem; color: var(--clay); line-height: 1.1; }
+  .butir .harga-b s { font-family: var(--sans); font-size: 1rem; color: rgba(29,29,27,.5); margin-left: 10px; }
+  .butir .kecil { margin-top: 4px; font-size: .88rem; color: rgba(29,29,27,.55); }
+  .spek { margin-top: 28px; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  .spek div { border-radius: 16px; background: #fff; padding: 16px; box-shadow: 0 0 0 1px rgba(18,37,26,.05); }
+  .spek .ikon { color: var(--forest-700); font-size: 20px; }
+  .spek small { display: block; margin-top: 8px; font-size: .75rem; color: rgba(29,29,27,.55); }
+  .spek b { font-weight: 600; color: var(--forest-900); }
+  .butir h3.s { margin-top: 40px; font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: var(--forest-900); }
+  .tick { margin-top: 14px; list-style: none; display: grid; gap: 12px; }
+  .tick li { display: flex; align-items: flex-start; gap: 12px; color: rgba(29,29,27,.82); font-size: .95rem; }
+  .tick .c { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--forest-100); color: var(--forest-800); font-size: 14px; margin-top: 1px; }
+  .kalk { margin-top: 40px; border-radius: 24px; background: var(--forest-800); color: var(--cream); padding: 28px; }
+  .kalk h3 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; }
+  .kalk .baris { margin-top: 24px; display: grid; gap: 28px; }
+  .kalk label { display: block; margin-bottom: 20px; }
+  .kalk label:last-child { margin-bottom: 0; }
+  .kalk .tajuk { display: flex; justify-content: space-between; font-size: .88rem; }
+  .kalk .tajuk span:first-child { color: rgba(247,242,233,.7); }
+  .kalk .tajuk span:last-child { font-weight: 600; }
+  .kalk input[type=range] { width: 100%; margin-top: 8px; accent-color: #e08a5f; }
+  .kalk .hasil { border-radius: 16px; background: rgba(247,242,233,.1); padding: 24px; text-align: center; }
+  .kalk .hasil p:first-child { font-size: .88rem; color: rgba(247,242,233,.7); }
+  .kalk .hasil .besar { margin-top: 4px; font-family: var(--display); font-size: 2.4rem; line-height: 1.1; }
+  .kalk .hasil .ket2 { margin-top: 8px; font-size: .75rem; color: rgba(247,242,233,.6); }
+  .kalk .nota { margin-top: 16px; font-size: .75rem; color: rgba(247,242,233,.55); }
+  .ejen { border-radius: 24px; background: #fff; padding: 24px; box-shadow: 0 20px 40px rgba(18,37,26,.07), 0 0 0 1px rgba(18,37,26,.05); }
+  .ejen .atas-e { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(18,37,26,.1); }
+  .ejen .av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--forest-800); color: var(--cream); font-family: var(--display); font-size: 1.1rem; }
+  .ejen .nama { font-weight: 600; color: var(--forest-900); }
+  .ejen .peranan { font-size: .75rem; color: rgba(29,29,27,.55); }
+  .ejen .dua { margin-top: 20px; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+  .ejen .dua a { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 12px; font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .ejen .tel { border: 1px solid rgba(18,37,26,.18); color: var(--forest-900); }
+  .ejen .tel:hover { background: var(--forest-50); }
+  .ejen .wa { background: #25d366; color: #fff; }
+  .ejen .wa:hover { filter: brightness(.95); }
+  .ejen .tanya { margin-top: 16px; font-size: .88rem; color: rgba(29,29,27,.65); }
+  @media (min-width: 640px) { .spek { grid-template-columns: repeat(3, 1fr); } .kalk .baris { grid-template-columns: 1fr auto; align-items: center; } .kalk .hasil { min-width: 14rem; } }
+  @media (min-width: 960px) { .dlg-dalam { padding: 32px; } .galeri { grid-template-columns: 1fr 190px; } .g-thumb { flex-direction: column; overflow: visible; } .g-thumb img { width: 100%; } .butir { grid-template-columns: 1fr 340px; gap: 48px; } .ejen { position: sticky; top: 24px; align-self: start; } }
 </style>
 </head>
 <body>
 
-<header>
-  <h1 id="namaLaman"></h1>
-  <p id="tagline"></p>
+<header class="atas">
+  <div class="lebar">
+    <a class="logo" href="#atas" aria-label="Maxxan Realty, ke atas">
+      <span class="logo-bulat" id="logoIkon"></span>
+      <span class="logo-teks" id="logoTeks"></span>
+    </a>
+    <nav class="menu" aria-label="Menu utama">
+      <a href="#atas">Utama</a>
+      <a href="#listing">Cari Rumah</a>
+      <a href="#jual">Jual Rumah Anda</a>
+    </nav>
+    <a class="pil-tel" id="telAtas"></a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"></button>
+  </div>
+  <nav class="menu-m" id="menuM" aria-label="Menu telefon">
+    <a href="#atas">Utama</a>
+    <a href="#listing">Cari Rumah</a>
+    <a href="#jual">Jual Rumah Anda</a>
+  </nav>
 </header>
 
-<div class="kawalan">
-  <input id="cari" type="search" placeholder="Cari lokasi atau tajuk...">
-  <select id="jenis">
-    <option value="">Jual &amp; Sewa</option>
-    <option value="Jual">Jual</option>
-    <option value="Sewa">Sewa</option>
-  </select>
-</div>
+<main id="atas">
+  <section class="hero gelap">
+    <img id="heroFoto" alt="" fetchpriority="high">
+    <div class="lebar">
+      <p class="atas-kecil naik" id="heroEyebrow"></p>
+      <h1 class="naik n1">Temui rumah yang <em>anda impikan</em>.</h1>
+      <p class="teks naik n2" id="heroTeks"></p>
 
-<main class="grid" id="senarai"></main>
-<footer id="kaki"></footer>
+      <form class="cari naik n3" id="borangCari">
+        <label><span>Jenis</span><select id="fJenis"></select></label>
+        <label><span>Lokasi</span><select id="fNegeri"></select></label>
+        <label><span>Bajet maksimum</span>
+          <select id="fHarga">
+            <option value="">Tiada had</option>
+            <option value="500000">RM 500 ribu</option>
+            <option value="800000">RM 800 ribu</option>
+            <option value="1000000">RM 1 juta</option>
+            <option value="2000000">RM 2 juta</option>
+          </select>
+        </label>
+        <button class="btn-cari" type="submit"><span id="ikCari"></span> Cari</button>
+      </form>
+    </div>
+  </section>
 
-<div id="modal"><div class="kotak" id="kotak"></div></div>
+  <section class="seksyen" id="listing">
+    <div class="lebar">
+      <div class="atas-seksyen">
+        <div>
+          <p class="eyebrow">Senarai hartanah</p>
+          <h2 class="d">Rumah untuk dijual</h2>
+        </div>
+        <p class="bilangan"><span id="bilangan"></span><button class="kosongkan" id="kosongkan" hidden>Kosongkan penapis</button></p>
+      </div>
+      <div class="grid" id="senarai"></div>
+    </div>
+  </section>
+
+  <section class="seksyen" style="background: rgba(235,226,210,.6);" id="kenapa">
+    <div class="lebar kenapa">
+      <div class="kenapa-foto">
+        <img id="kenapaFoto" alt="Ruang tamu rumah dalam listing" loading="lazy">
+        <div class="lencana"><p class="d" id="lencanaTajuk"></p><p id="lencanaTeks"></p></div>
+      </div>
+      <div>
+        <p class="eyebrow">Kenapa Maxxan Realty</p>
+        <h2 class="d">Cari rumah dengan tenang, dari lawatan pertama hingga urusan selesai.</h2>
+        <div class="khidmat" id="khidmat"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksyen" id="jual">
+    <div class="lebar">
+      <div class="jual">
+        <div>
+          <h2>Ingin jual rumah anda?</h2>
+          <p>Hantar alamat dan maklumat rumah anda di WhatsApp. Saufi akan hubungi anda untuk bincang harga dan cara pemasaran.</p>
+        </div>
+        <a class="btn-putih" id="waJual" target="_blank" rel="noopener">Hantar maklumat rumah <span id="ikJual"></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="kaki gelap">
+  <div class="lebar kaki-grid">
+    <div>
+      <a class="logo" href="#atas"><span class="logo-bulat" id="logoIkonK"></span><span class="logo-teks" id="logoTeksK"></span></a>
+      <p class="ket" id="kakiKet"></p>
+      <p class="reg" id="kakiReg"></p>
+    </div>
+    <div>
+      <h4>Pautan</h4>
+      <ul>
+        <li><a href="#listing">Semua hartanah</a></li>
+        <li><a href="#kenapa">Perkhidmatan</a></li>
+        <li><a href="#jual">Jual rumah anda</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Hubungi</h4>
+      <ul id="kakiHubungi"></ul>
+    </div>
+  </div>
+  <div class="hakcipta" id="hakcipta"></div>
+</footer>
+
+<a class="terapung" id="waTerapung" target="_blank" rel="noopener"><span id="ikWa"></span> WhatsApp</a>
+
+<dialog id="dlg" aria-label="Butiran hartanah"></dialog>
 
 <script>
 /* ============================================================
-   BAHAGIAN 1: TETAPAN AWAK. Ubah di sini sahaja.
+   BAHAGIAN 1: TETAPAN. Ubah di sini sahaja.
    ============================================================ */
 const TETAPAN = {
   nama: "Maxxan Realty Sdn Bhd",
-  tagline: "Muhd Saufi | Rumah impian anda bermula di sini",
-  whatsapp: "601120900041"
+  logo: "Maxxan Realty",
+  ejen: "Muhd Saufi",
+  whatsapp: "601120900041",       // format 60..., tanpa + dan tanpa sengkang
+  telefon: "011-2090 0041",       // cara nombor dipaparkan
+  kawasan: "Klang dan sekitar Selangor",
+  noREN: "",                      // ISI nombor pendaftaran ejen awak
+  noFirma: ""                     // ISI nombor pendaftaran firma awak
 };
 
 /* ============================================================
-   BAHAGIAN 2: SENARAI HARTANAH. Salin satu blok { ... }
-   untuk tambah listing baru. Padam blok untuk buang listing.
+   BAHAGIAN 2: SENARAI HARTANAH. Salin satu blok { ... } untuk
+   tambah listing baru. Listing pertama jadi gambar utama laman.
    ============================================================ */
 const HARTANAH = [
   {
-    tajuk: "End Lot, Renovate & Extended - Single Storey, Bandar Putera 2 (Ember)",
-    jenis: "Jual",
+    tajuk: "End Lot Setingkat, Siap Ubah Suai & Extend",
+    jenis: "Teres",
+    lokasi: "Bandar Putera 2 (Ember)",
+    negeri: "Selangor",
     harga: 375000,
-    hargaAsal: 395000,      // harga lama (akan dipotong). Buang baris ini kalau tiada.
+    hargaAsal: 395000,               // buang baris ini kalau tiada harga lama
     nego: true,
-    nilaiPasaran: 440000,   // MV. Buang baris ini kalau tiada.
-    lokasi: "Bandar Putera 2 (Ember), Klang, Selangor",
-    bilik: 3, bilikAir: 2, saiz: 1300,
-    butiran: [
-      "Leasehold | Bumi lot",
-      "Saiz tanah: 20x65",
-      "Built up: 1300 kaki persegi",
-      "Ubahsuai: siling plaster, table top, kabinet dapur, porch"
-    ],
+    nilaiPasaran: 440000,            // buang baris ini kalau tiada
+    bilik: 3, bilikAir: 2, builtUp: 1300,
+    tanah: "20x65",
+    pegangan: "Leasehold",
+    status: "Lot Bumi",
+    ringkas: "End lot setingkat yang telah diubah suai dan diextend, dalam kawasan Klang yang dekat dengan lebuh raya dan kemudahan harian.",
+    ubahsuai: ["Siling plaster", "Table top", "Kabinet dapur", "Porch"],
     kemudahan: [
       "Surau Al Munawwarah",
       "Klinik Desa Jalan Kebun",
-      "SK Kampung Johan Setia | SK Jalan Kebun | SMK Jalan Kebun",
+      "SK Kampung Johan Setia, SK Jalan Kebun, SMK Jalan Kebun",
       "Masjid Kg Johan Setia",
       "Mr DIY, Pasaraya MU, Watsons, Tealive, Family Mart",
-      "Econsave | Aeon Bukit Tinggi"
+      "Econsave, Aeon Bukit Tinggi"
     ],
     akses: [
-      "KESAS | LKSA | SKVE | Federal Highway",
-      "Kota Kemuning | Bandar Shah Alam",
-      "Klang | Puchong | Petaling Jaya"
+      "KESAS, LKSA, SKVE, Federal Highway",
+      "Kota Kemuning, Bandar Shah Alam",
+      "Klang, Puchong, Petaling Jaya"
     ],
-    gambar: [
-      "rumah1-1.jpg",   // luar rumah
-      "rumah1-2.jpg",   // ruang tamu
-      "rumah1-3.jpg",   // bilik tidur utama
-      "rumah1-4.jpg",   // bilik tidur (katil dua tingkat)
-      "rumah1-5.jpg",   // dapur
-      "rumah1-6.jpg"    // dapur 2
-    ]
+    gambar: ["rumah1-1.jpg","rumah1-2.jpg","rumah1-3.jpg","rumah1-4.jpg","rumah1-5.jpg","rumah1-6.jpg"]
   }
 ];
 
 /* ============================================================
    BAHAGIAN 3: KOD LAMAN. Tak perlu ubah.
    ============================================================ */
-const rm = n => "RM " + n.toLocaleString("en-MY");
 const $ = id => document.getElementById(id);
+const rm = n => "RM " + n.toLocaleString("en-MY");
+const wa = t => "https://wa.me/" + TETAPAN.whatsapp + "?text=" + encodeURIComponent(t);
+const waRumah = h => wa("Salam, saya berminat dengan " + h.tajuk + ", " + h.lokasi + " (" + rm(h.harga) + ").");
+const IK = {
+  rumah: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+  katil: '<path d="M2 18v-7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7"/><path d="M2 14h20"/><path d="M6 9V6h5v3"/><path d="M2 18v2M22 18v2"/>',
+  mandi: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="m7 19-1 2M17 19l1 2"/>',
+  pembaris: '<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  anak: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  cari: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  tutup: '<path d="M6 6l12 12M18 6 6 18"/>',
+  pokok: '<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',
+  fail: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  tanda: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+  kunci: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',
+  wa: '<path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 .8c-.8-.4-1.600-1.200-2-2l.8-1-1-2z"/>',
+  surat: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+};
+const ik = (n, k = "") => `<svg class="ikon ${k}" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
+const hargaHtml = h => rm(h.harga) + (h.hargaAsal ? `<s>${rm(h.hargaAsal)}</s>` : "");
 
-$("namaLaman").textContent = TETAPAN.nama;
-$("tagline").textContent = TETAPAN.tagline;
-$("kaki").textContent = "© " + new Date().getFullYear() + " " + TETAPAN.nama;
-document.title = TETAPAN.nama + " | Listing Hartanah";
+/* Bahagian tetap */
+document.title = TETAPAN.logo + " | Rumah untuk dijual di " + TETAPAN.kawasan;
+const logoTeks = TETAPAN.logo + "<b>.</b>";
+$("logoIkon").innerHTML = ik("rumah"); $("logoIkonK").innerHTML = ik("rumah");
+$("logoTeks").innerHTML = logoTeks; $("logoTeksK").innerHTML = logoTeks;
+$("telAtas").href = "tel:+" + TETAPAN.whatsapp;
+$("telAtas").innerHTML = ik("tel", "b") + " " + TETAPAN.telefon;
+$("burger").innerHTML = ik("menu");
+$("ikCari").innerHTML = ik("cari", "b");
+$("ikJual").innerHTML = ik("anak", "b");
+$("ikWa").innerHTML = ik("wa", "b");
+$("heroEyebrow").textContent = "Rumah untuk dijual · " + TETAPAN.kawasan;
+$("heroTeks").textContent = "Rumah pilihan dengan harga dan maklumat yang jelas, diuruskan oleh " + TETAPAN.ejen + " yang kenal kawasan.";
+$("waJual").href = wa("Salam Saufi, saya ingin jual rumah saya. Alamat: ");
+$("waTerapung").href = wa("Salam Saufi, saya nak tanya tentang hartanah di " + TETAPAN.logo + ".");
+$("lencanaTajuk").textContent = TETAPAN.ejen;
+$("lencanaTeks").textContent = "Ejen hartanah, " + TETAPAN.nama;
+$("kakiKet").textContent = "Ejen hartanah yang membantu pembeli, penjual dan penyewa di " + TETAPAN.kawasan + ".";
+const daftar = [];
+if (TETAPAN.noREN) daftar.push("No. pendaftaran ejen: " + TETAPAN.noREN);
+if (TETAPAN.noFirma) daftar.push("No. pendaftaran firma: " + TETAPAN.noFirma);
+$("kakiReg").innerHTML = daftar.join("<br>");
+$("kakiReg").hidden = !daftar.length;
+$("kakiHubungi").innerHTML =
+  `<li>${ik("tel", "b")}<a href="tel:+${TETAPAN.whatsapp}">${TETAPAN.telefon}</a></li>` +
+  `<li>${ik("wa", "b")}<a href="${wa("Salam Saufi")}" target="_blank" rel="noopener">WhatsApp ${TETAPAN.ejen}</a></li>` +
+  `<li>${ik("pin", "b")}${TETAPAN.kawasan}</li>`;
+$("hakcipta").textContent = "© " + new Date().getFullYear() + " " + TETAPAN.nama + ". Hak cipta terpelihara.";
 
-function pautWA(h) {
-  const mesej = "Hi, saya berminat dengan: " + h.tajuk + " (" + rm(h.harga) + (h.jenis === "Sewa" ? "/bulan" : "") + ")";
-  return "https://wa.me/" + TETAPAN.whatsapp + "?text=" + encodeURIComponent(mesej);
-}
-const senarai = (tajuk, arr) => arr && arr.length ? `<div><h3>${tajuk}</h3><ul>${arr.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+/* Gambar hero dan seksyen kenapa: dari listing pertama */
+(function () {
+  const h = HARTANAH[0]; if (!h) return;
+  const g = h.gambar || [];
+  if (g[0]) { $("heroFoto").src = g[0]; $("heroFoto").onerror = function () { this.remove(); }; }
+  const dalam = g[1] || g[0];
+  if (dalam) { $("kenapaFoto").src = dalam; }
+})();
+
+/* Perkhidmatan */
+$("khidmat").innerHTML = [
+  ["rumah", "Beli rumah", "Beritahu bajet dan kawasan yang awak mahu. Saya senaraikan pilihan yang sesuai dan bawa awak melihat rumah."],
+  ["tanda", "Jual rumah", "Saya bantu tetapkan harga, pasang iklan dan bawa pembeli melihat rumah awak."],
+  ["kunci", "Sewa dan menyewa", "Cari rumah untuk disewa, atau cari penyewa untuk rumah awak."]
+].map(([i, t, p]) => `<div><span class="bulat">${ik(i)}</span><div><h3>${t}</h3><p>${p}</p></div></div>`).join("");
+
+/* Penapis */
+const sel = (id, tanda, nilai) => $(id).innerHTML = `<option value="">${tanda}</option>` + nilai.map(v => `<option>${v}</option>`).join("");
+sel("fJenis", "Semua jenis", [...new Set(HARTANAH.map(h => h.jenis))].sort());
+sel("fNegeri", "Semua negeri", [...new Set(HARTANAH.map(h => h.negeri))].sort());
+const tapis = { jenis: "", negeri: "", harga: 0 };
 
 function papar() {
-  const q = $("cari").value.toLowerCase().trim();
-  const j = $("jenis").value;
   const hasil = HARTANAH.map((h, i) => ({ h, i })).filter(({ h }) =>
-    (!j || h.jenis === j) &&
-    (!q || (h.tajuk + " " + h.lokasi).toLowerCase().includes(q))
-  );
-  $("senarai").innerHTML = hasil.length ? hasil.map(({ h, i }) => {
-    const g = h.gambar || [];
-    return `
-      <article class="kad">
-        <div class="gambar" onclick="buka(${i})">
-          ${g[0] ? `<img src="${g[0]}" alt="${h.tajuk}" loading="lazy" onerror="this.remove()">` : ""}
-          <span class="tag ${h.jenis === "Sewa" ? "sewa" : ""}">${h.jenis}</span>
-          ${h.nego ? '<span class="tag nego">Nego</span>' : ""}
-          ${g.length > 1 ? `<span class="bilgambar">📷 ${g.length}</span>` : ""}
+    (!tapis.jenis || h.jenis === tapis.jenis) &&
+    (!tapis.negeri || h.negeri === tapis.negeri) &&
+    (!tapis.harga || h.harga <= tapis.harga));
+  const aktif = tapis.jenis || tapis.negeri || tapis.harga;
+  $("bilangan").innerHTML = `<b>${hasil.length}</b> hartanah ditemui`;
+  $("kosongkan").hidden = !aktif;
+  $("senarai").innerHTML = hasil.length ? hasil.map(({ h, i }) => `
+    <button class="kad" onclick="buka(${i})" aria-label="Lihat butiran ${h.tajuk}">
+      <div class="kad-foto">
+        ${h.gambar[0] ? `<img src="${h.gambar[0]}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+        <div class="chips"><span class="chip">${h.jenis}</span>${h.nego ? '<span class="chip clay">Nego</span>' : ""}</div>
+        ${h.gambar.length > 1 ? `<span class="bil-gambar">${h.gambar.length} gambar</span>` : ""}
+      </div>
+      <div class="kad-isi">
+        <p class="lok">${ik("pin", "s")} ${h.lokasi}, ${h.negeri}</p>
+        <h3>${h.tajuk}</h3>
+        <p class="harga">${hargaHtml(h)}</p>
+        <div class="ciri">
+          <span>${ik("katil", "b")} ${h.bilik} bilik</span>
+          <span>${ik("mandi", "b")} ${h.bilikAir} bilik air</span>
+          <span>${ik("pembaris", "b")} ${h.builtUp.toLocaleString("en-MY")} kps</span>
         </div>
-        <div class="info">
-          <div class="harga">${rm(h.harga)}${h.jenis === "Sewa" ? " / bulan" : ""}${h.hargaAsal ? `<s>${rm(h.hargaAsal)}</s>` : ""}</div>
-          <div class="tajuk">${h.tajuk}</div>
-          <div class="lokasi">📍 ${h.lokasi}</div>
-          <div class="ciri"><span>🛏 ${h.bilik} bilik</span><span>🚿 ${h.bilikAir} bilik air</span><span>📐 ${h.saiz} kps</span></div>
-          <div class="butang">
-            <button class="butiran" onclick="buka(${i})">Lihat Butiran</button>
-            <a class="wa" href="${pautWA(h)}" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
-        </div>
-      </article>`;
-  }).join("") : '<div class="kosong">Tiada hartanah dijumpai.</div>';
+      </div>
+    </button>`).join("") :
+    `<div class="kosong">${ik("cari")}<h3 class="d" style="font-size:1.5rem;margin-top:12px;color:var(--forest-900)">Tiada hartanah sepadan</h3><p>Cuba longgarkan penapis, atau WhatsApp Saufi untuk tanya rumah yang belum disenaraikan.</p></div>`;
 }
+$("borangCari").addEventListener("submit", e => {
+  e.preventDefault();
+  tapis.jenis = $("fJenis").value; tapis.negeri = $("fNegeri").value; tapis.harga = Number($("fHarga").value) || 0;
+  papar();
+  $("listing").scrollIntoView();
+});
+$("kosongkan").addEventListener("click", () => {
+  tapis.jenis = ""; tapis.negeri = ""; tapis.harga = 0;
+  $("fJenis").value = ""; $("fNegeri").value = ""; $("fHarga").value = "";
+  papar();
+});
+papar();
 
-/* Tetingkap butiran + galeri */
-let galeri = [], pos = 0;
-function tunjukGambar(n) {
+/* Menu telefon */
+$("burger").addEventListener("click", () => {
+  const b = $("menuM").classList.toggle("buka");
+  $("burger").setAttribute("aria-expanded", b);
+  $("burger").setAttribute("aria-label", b ? "Tutup menu" : "Buka menu");
+  $("burger").innerHTML = ik(b ? "tutup" : "menu");
+});
+$("menuM").addEventListener("click", e => { if (e.target.tagName === "A") { $("menuM").classList.remove("buka"); $("burger").innerHTML = ik("menu"); } });
+
+/* Dialog butiran, galeri dan kalkulator */
+const dlg = $("dlg");
+let galeri = [], pos = 0, cur = null;
+function tunjuk(n) {
   if (!galeri.length) return;
   pos = (n + galeri.length) % galeri.length;
   $("gUtama").src = galeri[pos];
-  document.querySelectorAll(".thumbs img").forEach((t, k) => t.classList.toggle("aktif", k === pos));
+  document.querySelectorAll(".g-thumb button").forEach((t, k) => t.classList.toggle("aktif", k === pos));
+}
+function kira() {
+  const h = cur;
+  const dep = +$("kDep").value, kad = +$("kKad").value, thn = +$("kThn").value;
+  const pinjam = h.harga * (1 - dep / 100), r = kad / 100 / 12, n = thn * 12;
+  const bulan = r === 0 ? pinjam / n : pinjam * r / (1 - Math.pow(1 + r, -n));
+  $("vDep").textContent = dep + "%"; $("vKad").textContent = kad.toFixed(2) + "%"; $("vThn").textContent = thn + " tahun";
+  $("hBulan").textContent = rm(Math.round(bulan));
+  $("hPinjam").textContent = "Jumlah pinjaman " + rm(Math.round(pinjam));
 }
 function buka(i) {
-  const h = HARTANAH[i];
-  galeri = h.gambar || [];
-  pos = 0;
-  $("kotak").innerHTML = `
-    <button class="tutup" onclick="tutup()" aria-label="Tutup">✕</button>
-    ${galeri.length ? `
-      <div class="utama">
-        <img id="gUtama" src="${galeri[0]}" alt="">
-        ${galeri.length > 1 ? '<button class="nav kiri" onclick="tunjukGambar(pos-1)">‹</button><button class="nav kanan" onclick="tunjukGambar(pos+1)">›</button>' : ""}
+  const h = HARTANAH[i]; cur = h; galeri = h.gambar || []; pos = 0;
+  const spek = [
+    ["katil", "Bilik tidur", h.bilik], ["mandi", "Bilik air", h.bilikAir],
+    ["pembaris", "Keluasan binaan", h.builtUp.toLocaleString("en-MY") + " kps"],
+    ["pokok", "Saiz tanah", h.tanah], ["fail", "Pegangan", h.pegangan], ["rumah", "Status tanah", h.status]
+  ];
+  const tick = arr => `<ul class="tick">${arr.map(x => `<li><span class="c">${ik("tick")}</span>${x}</li>`).join("")}</ul>`;
+  dlg.innerHTML = `
+    <div class="dlg-tutup"><button onclick="dlg.close()" aria-label="Tutup">${ik("tutup")}</button></div>
+    <div class="dlg-dalam">
+      ${galeri.length ? `<div class="galeri">
+        <div class="g-utama"><img id="gUtama" src="${galeri[0]}" alt="Gambar ${h.tajuk}">
+          ${galeri.length > 1 ? `<button class="g-nav k" onclick="tunjuk(pos-1)" aria-label="Gambar sebelum">‹</button><button class="g-nav r" onclick="tunjuk(pos+1)" aria-label="Gambar seterusnya">›</button>` : ""}
+        </div>
+        ${galeri.length > 1 ? `<div class="g-thumb">${galeri.map((g, k) => `<button class="${k ? "" : "aktif"}" onclick="tunjuk(${k})" aria-label="Gambar ${k + 1}"><img src="${g}" alt=""></button>`).join("")}</div>` : ""}
+      </div>` : ""}
+      <div class="butir">
+        <div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--forest-100);color:var(--forest-800)">${h.jenis}</span>${h.nego ? '<span class="chip clay">Nego</span>' : ""}</div>
+          <h2 class="t">${h.tajuk}</h2>
+          <p class="lok2">${ik("pin", "b")} ${h.lokasi}, ${h.negeri}</p>
+          <p class="harga-b">${hargaHtml(h)}</p>
+          ${h.nilaiPasaran ? `<p class="kecil">Nilai pasaran ${rm(h.nilaiPasaran)}</p>` : ""}
+          <div class="spek">${spek.map(([i2, l, v]) => `<div>${ik(i2)}<small>${l}</small><b>${v}</b></div>`).join("")}</div>
+          <h3 class="s">Tentang hartanah ini</h3>
+          <p style="margin-top:14px;line-height:1.7;color:rgba(29,29,27,.78)">${h.ringkas}</p>
+          ${h.ubahsuai ? `<h3 class="s">Ubah suai</h3>${tick(h.ubahsuai)}` : ""}
+          ${h.kemudahan ? `<h3 class="s">Kemudahan sekitar</h3>${tick(h.kemudahan)}` : ""}
+          ${h.akses ? `<h3 class="s">Akses jalan raya</h3>${tick(h.akses)}` : ""}
+          <div class="kalk">
+            <h3>Kalkulator pinjaman perumahan</h3>
+            <div class="baris">
+              <div>
+                <label><span class="tajuk"><span>Deposit</span><span id="vDep"></span></span><input id="kDep" type="range" min="10" max="50" step="5" value="10"></label>
+                <label><span class="tajuk"><span>Kadar faedah</span><span id="vKad"></span></span><input id="kKad" type="range" min="3" max="6" step="0.05" value="4"></label>
+                <label><span class="tajuk"><span>Tempoh</span><span id="vThn"></span></span><input id="kThn" type="range" min="5" max="35" step="1" value="35"></label>
+              </div>
+              <div class="hasil"><p>Ansuran bulanan anggaran</p><p class="besar" id="hBulan"></p><p class="ket2" id="hPinjam"></p></div>
+            </div>
+            <p class="nota">Anggaran sahaja. Kadar dan kelayakan sebenar bergantung pada bank.</p>
+          </div>
+        </div>
+        <aside class="ejen">
+          <div class="atas-e"><span class="av">${TETAPAN.ejen.split(" ").map(w => w[0]).slice(0, 2).join("")}</span><div><p class="nama">${TETAPAN.ejen}</p><p class="peranan">Ejen hartanah, ${TETAPAN.logo}</p></div></div>
+          <div class="dua">
+            <a class="tel" href="tel:+${TETAPAN.whatsapp}">${ik("tel", "b")} Telefon</a>
+            <a class="wa" href="${waRumah(h)}" target="_blank" rel="noopener">${ik("wa", "b")} WhatsApp</a>
+          </div>
+          <p class="tanya">Tekan WhatsApp untuk tanya harga, atur masa lawatan atau minta gambar tambahan.</p>
+        </aside>
       </div>
-      ${galeri.length > 1 ? `<div class="thumbs">${galeri.map((g, k) => `<img src="${g}" class="${k === 0 ? "aktif" : ""}" onclick="tunjukGambar(${k})" alt="">`).join("")}</div>` : ""}` : ""}
-    <div class="isi">
-      <div>
-        <div class="harga">${rm(h.harga)}${h.jenis === "Sewa" ? " / bulan" : ""}${h.hargaAsal ? `<s>${rm(h.hargaAsal)}</s>` : ""}${h.nego ? " (Nego)" : ""}</div>
-        ${h.nilaiPasaran ? `<div class="lokasi">Nilai pasaran: ${rm(h.nilaiPasaran)}</div>` : ""}
-      </div>
-      <h2>${h.tajuk}</h2>
-      <div class="lokasi">📍 ${h.lokasi}</div>
-      <div class="ciri"><span>🛏 ${h.bilik} bilik</span><span>🚿 ${h.bilikAir} bilik air</span><span>📐 ${h.saiz} kps</span></div>
-      ${senarai("Butiran hartanah", h.butiran)}
-      ${senarai("Kemudahan sekitar", h.kemudahan)}
-      ${senarai("Akses jalan raya", h.akses)}
-      <a class="wa" href="${pautWA(h)}" target="_blank" rel="noopener">Hubungi di WhatsApp</a>
     </div>`;
-  $("modal").classList.add("buka");
-  document.body.style.overflow = "hidden";
-  $("modal").scrollTop = 0;
+  ["kDep", "kKad", "kThn"].forEach(id => $(id).addEventListener("input", kira));
+  kira();
+  dlg.showModal(); dlg.scrollTop = 0; document.body.style.overflow = "hidden";
 }
-function tutup() {
-  $("modal").classList.remove("buka");
-  document.body.style.overflow = "";
-}
-$("modal").addEventListener("click", e => { if (e.target.id === "modal") tutup(); });
+dlg.addEventListener("close", () => { document.body.style.overflow = ""; });
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 document.addEventListener("keydown", e => {
-  if (!$("modal").classList.contains("buka")) return;
-  if (e.key === "Escape") tutup();
-  if (e.key === "ArrowLeft") tunjukGambar(pos - 1);
-  if (e.key === "ArrowRight") tunjukGambar(pos + 1);
+  if (!dlg.open) return;
+  if (e.key === "ArrowLeft") tunjuk(pos - 1);
+  if (e.key === "ArrowRight") tunjuk(pos + 1);
 });
-
-$("cari").addEventListener("input", papar);
-$("jenis").addEventListener("change", papar);
-papar();
 </script>
 </body>
 </html>
