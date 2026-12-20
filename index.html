@@ -383,6 +383,40 @@ const HARTANAH = [
       "Klang, Puchong, Petaling Jaya"
     ],
     gambar: ["rumah1-1.jpg","rumah1-2.jpg","rumah1-3.jpg","rumah1-4.jpg","rumah1-5.jpg","rumah1-6.jpg"]
+  },
+  {
+    tajuk: "Ken Rimba Condominium 1, Seksyen 16",
+    jenis: "Kondominium",
+    lokasi: "Seksyen 16, Shah Alam",
+    negeri: "Selangor",
+    harga: 400000,
+    bilik: 3, bilikAir: 2, builtUp: 1183,
+    pegangan: "Freehold",
+    status: "Strata title, lot bukan Bumi",
+    blok: "Blok B, tingkat 26",
+    yuran: "RM309 sebulan",
+    parkir: "2 petak, tingkat bawah",
+    ringkas: "Unit kosong di Blok B, tingkat 26, dengan balkoni dan pemandangan terbuka. Dua petak parkir sebelah-menyebelah di tingkat bawah, dan dekat dengan i-City, UiTM Shah Alam dan KTM Padang Jawa.",
+    ciri: [
+      "Balkoni dan yard",
+      "2 petak parkir sebelah-menyebelah di tingkat bawah",
+      "Unit kosong",
+      "Unit intermediate"
+    ],
+    kemudahanKondo: [
+      "Kolam renang",
+      "Gim",
+      "Taman permainan kanak-kanak",
+      "Surau",
+      "Kawasan BBQ",
+      "Gelanggang badminton"
+    ],
+    kemudahan: [
+      "Central i-City Mall",
+      "UiTM Shah Alam",
+      "KTM Padang Jawa"
+    ],
+    gambar: ["rumah2-1.jpg","rumah2-2.jpg","rumah2-3.jpg","rumah2-4.jpg","rumah2-5.jpg","rumah2-6.jpg"]
   }
 ];
 
@@ -547,8 +581,12 @@ function buka(i) {
   const spek = [
     ["katil", "Bilik tidur", h.bilik], ["mandi", "Bilik air", h.bilikAir],
     ["pembaris", "Keluasan binaan", h.builtUp.toLocaleString("en-MY") + " kps"],
-    ["pokok", "Saiz tanah", h.tanah], ["fail", "Pegangan", h.pegangan], ["rumah", "Status tanah", h.status]
-  ];
+    h.tanah && ["pokok", "Saiz tanah", h.tanah],
+    ["fail", "Pegangan", h.pegangan], ["rumah", "Status tanah", h.status],
+    h.blok && ["rumah", "Blok dan tingkat", h.blok],
+    h.yuran && ["tanda", "Yuran penyelenggaraan", h.yuran],
+    h.parkir && ["pin", "Parkir", h.parkir]
+  ].filter(Boolean);
   const tick = arr => `<ul class="tick">${arr.map(x => `<li><span class="c">${ik("tick")}</span>${x}</li>`).join("")}</ul>`;
   dlg.innerHTML = `
     <div class="dlg-tutup"><button onclick="dlg.close()" aria-label="Tutup">${ik("tutup")}</button></div>
@@ -570,6 +608,8 @@ function buka(i) {
           <h3 class="s">Tentang hartanah ini</h3>
           <p style="margin-top:14px;line-height:1.7;color:rgba(29,29,27,.78)">${h.ringkas}</p>
           ${h.ubahsuai ? `<h3 class="s">Ubah suai</h3>${tick(h.ubahsuai)}` : ""}
+          ${h.ciri ? `<h3 class="s">Ciri unit</h3>${tick(h.ciri)}` : ""}
+          ${h.kemudahanKondo ? `<h3 class="s">Kemudahan kondominium</h3>${tick(h.kemudahanKondo)}` : ""}
           ${h.kemudahan ? `<h3 class="s">Kemudahan sekitar</h3>${tick(h.kemudahan)}` : ""}
           ${h.akses ? `<h3 class="s">Akses jalan raya</h3>${tick(h.akses)}` : ""}
           <div class="kalk">
