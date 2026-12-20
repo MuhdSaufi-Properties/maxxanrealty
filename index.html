@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Listing Hartanah Saya</title>
+<title>Maxxan Realty | Listing Hartanah</title>
 <style>
   :root { --warna: #0f766e; --bg: #f5f7f6; --teks: #1f2937; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,19 +14,44 @@
   .kawalan { max-width: 1000px; margin: 16px auto; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
   .kawalan input, .kawalan select { padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 1rem; background: #fff; }
   .kawalan input { flex: 1 1 200px; }
-  .grid { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .grid { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
   .kad { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); display: flex; flex-direction: column; }
-  .gambar { height: 180px; background: linear-gradient(135deg, #99f6e4, #5eead4); background-size: cover; background-position: center; position: relative; }
+  .gambar { height: 200px; background: linear-gradient(135deg, #99f6e4, #5eead4); position: relative; cursor: pointer; overflow: hidden; }
+  .gambar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tag { position: absolute; top: 10px; left: 10px; background: var(--warna); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: .8rem; font-weight: 600; }
   .tag.sewa { background: #b45309; }
+  .tag.nego { left: auto; right: 10px; background: #dc2626; }
+  .bilgambar { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; padding: 3px 9px; border-radius: 12px; font-size: .78rem; }
   .info { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .harga { font-size: 1.25rem; font-weight: 700; color: var(--warna); }
-  .tajuk { font-weight: 600; }
+  .harga { font-size: 1.3rem; font-weight: 700; color: var(--warna); }
+  .harga s { font-size: .9rem; color: #9ca3af; font-weight: 400; margin-left: 6px; }
+  .tajuk { font-weight: 600; line-height: 1.35; }
   .lokasi { color: #6b7280; font-size: .9rem; }
   .ciri { display: flex; gap: 12px; font-size: .9rem; color: #374151; margin: 4px 0 8px; flex-wrap: wrap; }
-  .wa { margin-top: auto; display: block; text-align: center; background: #22c55e; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 600; }
+  .butang { margin-top: auto; display: flex; gap: 8px; }
+  .butang a, .butang button { flex: 1; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 600; font-size: .95rem; border: 0; cursor: pointer; font-family: inherit; }
+  .wa { background: #22c55e; color: #fff; }
+  .butiran { background: #e5e7eb; color: #111827; }
   .kosong { grid-column: 1/-1; text-align: center; color: #6b7280; padding: 40px 0; }
   footer { text-align: center; color: #6b7280; font-size: .85rem; padding: 20px; }
+
+  /* Tetingkap butiran */
+  #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 10; overflow-y: auto; padding: 12px; }
+  #modal.buka { display: block; }
+  .kotak { background: #fff; max-width: 720px; margin: 0 auto; border-radius: 16px; overflow: hidden; position: relative; }
+  .tutup { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(0,0,0,.65); color: #fff; border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+  .utama { position: relative; background: #111; height: 340px; display: flex; align-items: center; justify-content: center; }
+  .utama img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.55); color: #fff; border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
+  .nav.kiri { left: 10px; } .nav.kanan { right: 10px; }
+  .thumbs { display: flex; gap: 6px; padding: 8px; overflow-x: auto; background: #f3f4f6; }
+  .thumbs img { width: 76px; height: 56px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: .6; flex: none; border: 2px solid transparent; }
+  .thumbs img.aktif { opacity: 1; border-color: var(--warna); }
+  .isi { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .isi h2 { font-size: 1.15rem; line-height: 1.35; }
+  .isi h3 { font-size: .95rem; margin-bottom: 6px; color: var(--warna); }
+  .isi ul { padding-left: 20px; font-size: .95rem; line-height: 1.6; }
+  .isi .wa { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -48,46 +73,59 @@
 <main class="grid" id="senarai"></main>
 <footer id="kaki"></footer>
 
+<div id="modal"><div class="kotak" id="kotak"></div></div>
+
 <script>
 /* ============================================================
    BAHAGIAN 1: TETAPAN AWAK. Ubah di sini sahaja.
    ============================================================ */
 const TETAPAN = {
-  nama: "Maxxan Realty Sdn Bhd",         // nama awak / syarikat
+  nama: "Maxxan Realty Sdn Bhd",
   tagline: "Muhd Saufi | Rumah impian anda bermula di sini",
-  whatsapp: "601120900041"               // nombor WhatsApp, format 60 tanpa + dan tanpa sengkang
+  whatsapp: "601120900041"
 };
 
 /* ============================================================
    BAHAGIAN 2: SENARAI HARTANAH. Salin satu blok { ... }
    untuk tambah listing baru. Padam blok untuk buang listing.
-   "gambar": letak nama fail dalam folder gambar, cth "gambar/rumah1.jpg"
-   Biarkan "" kalau belum ada gambar.
    ============================================================ */
 const HARTANAH = [
   {
-    tajuk: "Teres 2 Tingkat, Taman Bukit Indah",
+    tajuk: "End Lot, Renovate & Extended - Single Storey, Bandar Putera 2 (Ember)",
     jenis: "Jual",
-    harga: 650000,
-    lokasi: "Johor Bahru, Johor",
-    bilik: 4, bilikAir: 3, saiz: 1800,
-    gambar: ""
-  },
-  {
-    tajuk: "Apartment Furnished Dekat KLCC",
-    jenis: "Sewa",
-    harga: 2800,
-    lokasi: "Kuala Lumpur",
-    bilik: 2, bilikAir: 2, saiz: 950,
-    gambar: ""
-  },
-  {
-    tajuk: "Rumah Semi-D Dalam Kawasan Berpagar",
-    jenis: "Jual",
-    harga: 1200000,
-    lokasi: "Shah Alam, Selangor",
-    bilik: 5, bilikAir: 4, saiz: 3200,
-    gambar: ""
+    harga: 375000,
+    hargaAsal: 395000,      // harga lama (akan dipotong). Buang baris ini kalau tiada.
+    nego: true,
+    nilaiPasaran: 440000,   // MV. Buang baris ini kalau tiada.
+    lokasi: "Bandar Putera 2 (Ember), Klang, Selangor",
+    bilik: 3, bilikAir: 2, saiz: 1300,
+    butiran: [
+      "Leasehold | Bumi lot",
+      "Saiz tanah: 20x65",
+      "Built up: 1300 kaki persegi",
+      "Ubahsuai: siling plaster, table top, kabinet dapur, porch"
+    ],
+    kemudahan: [
+      "Surau Al Munawwarah",
+      "Klinik Desa Jalan Kebun",
+      "SK Kampung Johan Setia | SK Jalan Kebun | SMK Jalan Kebun",
+      "Masjid Kg Johan Setia",
+      "Mr DIY, Pasaraya MU, Watsons, Tealive, Family Mart",
+      "Econsave | Aeon Bukit Tinggi"
+    ],
+    akses: [
+      "KESAS | LKSA | SKVE | Federal Highway",
+      "Kota Kemuning | Bandar Shah Alam",
+      "Klang | Puchong | Petaling Jaya"
+    ],
+    gambar: [
+      "rumah1-1.jpg",   // luar rumah
+      "rumah1-2.jpg",   // ruang tamu
+      "rumah1-3.jpg",   // bilik tidur utama
+      "rumah1-4.jpg",   // bilik tidur (katil dua tingkat)
+      "rumah1-5.jpg",   // dapur
+      "rumah1-6.jpg"    // dapur 2
+    ]
   }
 ];
 
@@ -102,29 +140,91 @@ $("tagline").textContent = TETAPAN.tagline;
 $("kaki").textContent = "© " + new Date().getFullYear() + " " + TETAPAN.nama;
 document.title = TETAPAN.nama + " | Listing Hartanah";
 
+function pautWA(h) {
+  const mesej = "Hi, saya berminat dengan: " + h.tajuk + " (" + rm(h.harga) + (h.jenis === "Sewa" ? "/bulan" : "") + ")";
+  return "https://wa.me/" + TETAPAN.whatsapp + "?text=" + encodeURIComponent(mesej);
+}
+const senarai = (tajuk, arr) => arr && arr.length ? `<div><h3>${tajuk}</h3><ul>${arr.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+
 function papar() {
   const q = $("cari").value.toLowerCase().trim();
   const j = $("jenis").value;
-  const hasil = HARTANAH.filter(h =>
+  const hasil = HARTANAH.map((h, i) => ({ h, i })).filter(({ h }) =>
     (!j || h.jenis === j) &&
     (!q || (h.tajuk + " " + h.lokasi).toLowerCase().includes(q))
   );
-  $("senarai").innerHTML = hasil.length ? hasil.map(h => {
-    const mesej = encodeURIComponent("Hi, saya berminat dengan: " + h.tajuk + " (" + rm(h.harga) + (h.jenis === "Sewa" ? "/bulan" : "") + ")");
-    const bg = h.gambar ? `style="background-image:url('${h.gambar}')"` : "";
+  $("senarai").innerHTML = hasil.length ? hasil.map(({ h, i }) => {
+    const g = h.gambar || [];
     return `
       <article class="kad">
-        <div class="gambar" ${bg}><span class="tag ${h.jenis === "Sewa" ? "sewa" : ""}">${h.jenis}</span></div>
+        <div class="gambar" onclick="buka(${i})">
+          ${g[0] ? `<img src="${g[0]}" alt="${h.tajuk}" loading="lazy" onerror="this.remove()">` : ""}
+          <span class="tag ${h.jenis === "Sewa" ? "sewa" : ""}">${h.jenis}</span>
+          ${h.nego ? '<span class="tag nego">Nego</span>' : ""}
+          ${g.length > 1 ? `<span class="bilgambar">📷 ${g.length}</span>` : ""}
+        </div>
         <div class="info">
-          <div class="harga">${rm(h.harga)}${h.jenis === "Sewa" ? " / bulan" : ""}</div>
+          <div class="harga">${rm(h.harga)}${h.jenis === "Sewa" ? " / bulan" : ""}${h.hargaAsal ? `<s>${rm(h.hargaAsal)}</s>` : ""}</div>
           <div class="tajuk">${h.tajuk}</div>
           <div class="lokasi">📍 ${h.lokasi}</div>
           <div class="ciri"><span>🛏 ${h.bilik} bilik</span><span>🚿 ${h.bilikAir} bilik air</span><span>📐 ${h.saiz} kps</span></div>
-          <a class="wa" href="https://wa.me/${TETAPAN.whatsapp}?text=${mesej}" target="_blank" rel="noopener">Hubungi di WhatsApp</a>
+          <div class="butang">
+            <button class="butiran" onclick="buka(${i})">Lihat Butiran</button>
+            <a class="wa" href="${pautWA(h)}" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
         </div>
       </article>`;
   }).join("") : '<div class="kosong">Tiada hartanah dijumpai.</div>';
 }
+
+/* Tetingkap butiran + galeri */
+let galeri = [], pos = 0;
+function tunjukGambar(n) {
+  if (!galeri.length) return;
+  pos = (n + galeri.length) % galeri.length;
+  $("gUtama").src = galeri[pos];
+  document.querySelectorAll(".thumbs img").forEach((t, k) => t.classList.toggle("aktif", k === pos));
+}
+function buka(i) {
+  const h = HARTANAH[i];
+  galeri = h.gambar || [];
+  pos = 0;
+  $("kotak").innerHTML = `
+    <button class="tutup" onclick="tutup()" aria-label="Tutup">✕</button>
+    ${galeri.length ? `
+      <div class="utama">
+        <img id="gUtama" src="${galeri[0]}" alt="">
+        ${galeri.length > 1 ? '<button class="nav kiri" onclick="tunjukGambar(pos-1)">‹</button><button class="nav kanan" onclick="tunjukGambar(pos+1)">›</button>' : ""}
+      </div>
+      ${galeri.length > 1 ? `<div class="thumbs">${galeri.map((g, k) => `<img src="${g}" class="${k === 0 ? "aktif" : ""}" onclick="tunjukGambar(${k})" alt="">`).join("")}</div>` : ""}` : ""}
+    <div class="isi">
+      <div>
+        <div class="harga">${rm(h.harga)}${h.jenis === "Sewa" ? " / bulan" : ""}${h.hargaAsal ? `<s>${rm(h.hargaAsal)}</s>` : ""}${h.nego ? " (Nego)" : ""}</div>
+        ${h.nilaiPasaran ? `<div class="lokasi">Nilai pasaran: ${rm(h.nilaiPasaran)}</div>` : ""}
+      </div>
+      <h2>${h.tajuk}</h2>
+      <div class="lokasi">📍 ${h.lokasi}</div>
+      <div class="ciri"><span>🛏 ${h.bilik} bilik</span><span>🚿 ${h.bilikAir} bilik air</span><span>📐 ${h.saiz} kps</span></div>
+      ${senarai("Butiran hartanah", h.butiran)}
+      ${senarai("Kemudahan sekitar", h.kemudahan)}
+      ${senarai("Akses jalan raya", h.akses)}
+      <a class="wa" href="${pautWA(h)}" target="_blank" rel="noopener">Hubungi di WhatsApp</a>
+    </div>`;
+  $("modal").classList.add("buka");
+  document.body.style.overflow = "hidden";
+  $("modal").scrollTop = 0;
+}
+function tutup() {
+  $("modal").classList.remove("buka");
+  document.body.style.overflow = "";
+}
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") tutup(); });
+document.addEventListener("keydown", e => {
+  if (!$("modal").classList.contains("buka")) return;
+  if (e.key === "Escape") tutup();
+  if (e.key === "ArrowLeft") tunjukGambar(pos - 1);
+  if (e.key === "ArrowRight") tunjukGambar(pos + 1);
+});
 
 $("cari").addEventListener("input", papar);
 $("jenis").addEventListener("change", papar);
