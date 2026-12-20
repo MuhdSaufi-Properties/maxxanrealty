@@ -62,6 +62,7 @@
   /* Hero */
   .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--forest-900); }
   .hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .ilustrasi { position: absolute; right: 16px; bottom: 12px; z-index: 1; font-size: .72rem; color: rgba(247,242,233,.8); background: rgba(18,37,26,.55); padding: 3px 10px; border-radius: 999px; }
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(18,37,26,.88), rgba(18,37,26,.5) 55%, rgba(18,37,26,.15)); }
   .hero .lebar { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; padding-bottom: 80px; }
   .hero .atas-kecil { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .22em; color: rgba(247,242,233,.85); }
@@ -242,6 +243,7 @@
 <main id="atas">
   <section class="hero gelap">
     <img id="heroFoto" alt="" fetchpriority="high">
+    <span class="ilustrasi" id="ilustrasi" hidden>Gambar ilustrasi</span>
     <div class="lebar">
       <p class="atas-kecil naik" id="heroEyebrow"></p>
       <h1 class="naik n1">Temui rumah yang <em>anda impikan</em>.</h1>
@@ -342,6 +344,7 @@ const TETAPAN = {
   whatsapp: "601120900041",       // format 60..., tanpa + dan tanpa sengkang
   telefon: "011-2090 0041",       // cara nombor dipaparkan
   kawasan: "Klang dan sekitar Selangor",
+  heroGambar: "hero.jpg",         // gambar ilustrasi di bahagian atas. Kosongkan ("") untuk guna gambar listing pertama
   noREN: "",                      // ISI nombor pendaftaran ejen awak
   noFirma: ""                     // ISI nombor pendaftaran firma awak
 };
@@ -445,7 +448,15 @@ $("hakcipta").textContent = "© " + new Date().getFullYear() + " " + TETAPAN.nam
 (function () {
   const h = HARTANAH[0]; if (!h) return;
   const g = h.gambar || [];
-  if (g[0]) { $("heroFoto").src = g[0]; $("heroFoto").onerror = function () { this.remove(); }; }
+  const hf = $("heroFoto");
+  if (TETAPAN.heroGambar) {
+    hf.src = TETAPAN.heroGambar;
+    $("ilustrasi").hidden = false;
+    hf.onerror = function () {
+      $("ilustrasi").hidden = true;
+      if (g[0]) { this.onerror = function () { this.remove(); }; this.src = g[0]; } else this.remove();
+    };
+  } else if (g[0]) { hf.src = g[0]; hf.onerror = function () { this.remove(); }; }
   const dalam = g[1] || g[0];
   if (dalam) { $("kenapaFoto").src = dalam; }
 })();
