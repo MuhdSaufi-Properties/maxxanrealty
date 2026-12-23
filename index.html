@@ -7,9 +7,6 @@
 <meta name="description" content="Muhd Saufi, ejen hartanah Maxxan Realty Sdn Bhd. Rumah untuk dijual di Klang dan sekitar Selangor.">
 <meta name="theme-color" content="#f7f2e9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231b3424'/%3E%3Cpath d='M7 16 16 8l9 8v8H7z' fill='none' stroke='%23f7f2e9' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --forest-50: #f1f5f1;
@@ -22,8 +19,8 @@
     --clay: #b8562f;
     --clay-dark: #9a4423;
     --ink: #1d1d1b;
-    --display: "Fraunces", Georgia, serif;
-    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
     --fokus: #1d4ed8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,7 +33,7 @@
   .gelap :focus-visible { outline-color: #f0b48f; }
   section[id] { scroll-margin-top: 72px; }
   .lebar { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
-  .display { font-family: var(--display); font-variation-settings: "SOFT" 50, "opsz" 96; }
+  .display { font-family: var(--display); }
   .ikon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .ikon.b { width: 18px; height: 18px; }
   .ikon.s { width: 15px; height: 15px; }
@@ -66,7 +63,7 @@
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(18,37,26,.88), rgba(18,37,26,.5) 55%, rgba(18,37,26,.15)); }
   .hero .lebar { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; padding-bottom: 80px; }
   .hero .atas-kecil { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .22em; color: rgba(247,242,233,.85); }
-  .hero h1 { margin-top: 20px; max-width: 14em; font-family: var(--display); font-variation-settings: "SOFT" 50, "opsz" 96; font-weight: 300; font-size: clamp(2.7rem, 8vw, 4.6rem); line-height: 1.05; color: var(--cream); }
+  .hero h1 { margin-top: 20px; max-width: 14em; font-family: var(--display); font-weight: 400; letter-spacing: -.01em; font-size: clamp(2.6rem, 7.5vw, 4.3rem); line-height: 1.05; color: var(--cream); }
   .hero h1 em { font-style: italic; font-weight: 400; color: #f0b48f; }
   .hero .teks { margin-top: 24px; max-width: 34em; font-size: 1.12rem; color: rgba(247,242,233,.88); }
   .cari { margin-top: 40px; max-width: 900px; display: grid; gap: 8px; background: var(--cream); border-radius: 24px; padding: 8px; box-shadow: 0 25px 50px rgba(0,0,0,.35); }
@@ -88,7 +85,7 @@
   .seksyen { padding: 80px 0; }
   .atas-seksyen { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
   .eyebrow { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--clay); }
-  h2.d { margin-top: 8px; font-family: var(--display); font-variation-settings: "SOFT" 50, "opsz" 96; font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: var(--forest-900); letter-spacing: -.01em; }
+  h2.d { margin-top: 8px; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: var(--forest-900); letter-spacing: -.01em; }
   .bilangan { font-size: .9rem; color: rgba(29,29,27,.65); }
   .bilangan b { color: var(--forest-900); }
   .kosongkan { margin-left: 12px; background: none; border: 0; color: var(--clay); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
@@ -214,7 +211,10 @@
   .ejen .wa:hover { filter: brightness(.95); }
   .ejen .tanya { margin-top: 16px; font-size: .88rem; color: rgba(29,29,27,.65); }
   @media (min-width: 640px) { .spek { grid-template-columns: repeat(3, 1fr); } .kalk .baris { grid-template-columns: 1fr auto; align-items: center; } .kalk .hasil { min-width: 14rem; } }
-  @media (min-width: 960px) { .dlg-dalam { padding: 32px; } .galeri { grid-template-columns: 1fr 190px; } .g-thumb { flex-direction: column; overflow: visible; } .g-thumb img { width: 100%; } .butir { grid-template-columns: 1fr 340px; gap: 48px; } .ejen { position: sticky; top: 24px; align-self: start; } }
+  @media (min-width: 960px) { .dlg-dalam { padding: 32px; } .g-thumb img { width: 124px; } .butir { grid-template-columns: 1fr 340px; gap: 48px; } .ejen { position: sticky; top: 24px; align-self: start; } }
+  /* Helvetica: tajuk lebih tebal dan rapat supaya nampak tegas dan formal */
+  .logo-teks, .hero h1, h2.d, .kad h3, .harga, .lencana .d, .jual h2, .kaki h4, .butir h2.t, .harga-b, .butir h3.s, .kalk h3, .hasil .besar { font-weight: 600; letter-spacing: -.02em; }
+  .hero h1 em { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -417,6 +417,35 @@ const HARTANAH = [
       "KTM Padang Jawa"
     ],
     gambar: ["rumah2-1.jpg","rumah2-2.jpg","rumah2-3.jpg","rumah2-4.jpg","rumah2-5.jpg","rumah2-6.jpg"]
+  },
+  {
+    tajuk: "Double Storey, Sunway Kayangan, Seksyen U9, Shah Alam",
+    jenis: "Teres",
+    lokasi: "Sunway Kayangan, Seksyen U9, Shah Alam",
+    negeri: "Selangor",
+    harga: 710000,
+    bilik: 4, bilikAir: 3,
+    tanah: "22x75",
+    pegangan: "Leasehold hingga 2091",
+    status: "Lot Bumi, hak milik individu",
+    ringkas: "Teres 2 tingkat unit intermediate dalam kawasan berpagar dan berkawal di Sunway Kayangan, Seksyen U9. Siap diubah suai sepenuhnya dan separa perabot.",
+    ciri: [
+      "Berpagar dan berkawal",
+      "Separa perabot",
+      "Siap diubah suai sepenuhnya",
+      "Unit intermediate",
+      "Hak milik individu"
+    ],
+    ubahsuai: [
+      "Siling plaster",
+      "Kabinet dapur",
+      "Dapur basah dan dapur kering",
+      "Dapur diextend",
+      "Porch ditiles dan auto gate",
+      "Almari pakaian",
+      "Seluruh rumah ditiles"
+    ],
+    gambar: ["rumah3-1.jpg","rumah3-2.jpg","rumah3-3.jpg","rumah3-4.jpg","rumah3-5.jpg","rumah3-6.jpg","rumah3-7.jpg","rumah3-8.jpg","rumah3-9.jpg","rumah3-10.jpg","rumah3-11.jpg","rumah3-12.jpg","rumah3-13.jpg","rumah3-14.jpg","rumah3-15.jpg"]
   }
 ];
 
@@ -530,7 +559,7 @@ function papar() {
         <div class="ciri">
           <span>${ik("katil", "b")} ${h.bilik} bilik</span>
           <span>${ik("mandi", "b")} ${h.bilikAir} bilik air</span>
-          <span>${ik("pembaris", "b")} ${h.builtUp.toLocaleString("en-MY")} kps</span>
+          ${h.builtUp ? `<span>${ik("pembaris", "b")} ${h.builtUp.toLocaleString("en-MY")} kps</span>` : (h.tanah ? `<span>${ik("pokok", "b")} Tanah ${h.tanah}</span>` : "")}
         </div>
       </div>
     </button>`).join("") :
@@ -580,7 +609,7 @@ function buka(i) {
   const h = HARTANAH[i]; cur = h; galeri = h.gambar || []; pos = 0;
   const spek = [
     ["katil", "Bilik tidur", h.bilik], ["mandi", "Bilik air", h.bilikAir],
-    ["pembaris", "Keluasan binaan", h.builtUp.toLocaleString("en-MY") + " kps"],
+    h.builtUp && ["pembaris", "Keluasan binaan", h.builtUp.toLocaleString("en-MY") + " kps"],
     h.tanah && ["pokok", "Saiz tanah", h.tanah],
     ["fail", "Pegangan", h.pegangan], ["rumah", "Status tanah", h.status],
     h.blok && ["rumah", "Blok dan tingkat", h.blok],
