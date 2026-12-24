@@ -287,7 +287,7 @@
   <section class="seksyen" style="background: rgba(235,226,210,.6);" id="kenapa">
     <div class="lebar kenapa">
       <div class="kenapa-foto">
-        <img id="kenapaFoto" alt="Ruang tamu rumah dalam listing" loading="lazy">
+        <img id="kenapaFoto" alt="Ruang tamu" loading="lazy">
         <div class="lencana"><p class="d" id="lencanaTajuk"></p><p id="lencanaTeks"></p></div>
       </div>
       <div>
@@ -349,6 +349,7 @@ const TETAPAN = {
   whatsapp: "601120900041",       // format 60..., tanpa + dan tanpa sengkang
   telefon: "011-2090 0041",       // cara nombor dipaparkan
   kawasan: "Klang dan sekitar Selangor",
+  kenapaGambar: "kenapa.jpg",     // gambar ilustrasi di bahagian "Kenapa Maxxan Realty". Kosongkan ("") untuk guna gambar listing pertama
   heroGambar: "hero.jpg",         // gambar ilustrasi di bahagian atas. Kosongkan ("") untuk guna gambar listing pertama
   noREN: "",                      // ISI nombor pendaftaran ejen awak
   noFirma: ""                     // ISI nombor pendaftaran firma awak
@@ -552,7 +553,11 @@ $("hakcipta").textContent = "© " + new Date().getFullYear() + " " + TETAPAN.nam
     };
   } else if (g[0]) { hf.src = g[0]; hf.onerror = function () { this.remove(); }; }
   const dalam = g[1] || g[0];
-  if (dalam) { $("kenapaFoto").src = dalam; }
+  const kf = $("kenapaFoto");
+  if (TETAPAN.kenapaGambar) {
+    kf.src = TETAPAN.kenapaGambar;
+    kf.onerror = function () { if (dalam) { this.onerror = null; this.src = dalam; } };
+  } else if (dalam) { kf.src = dalam; }
 })();
 
 /* Perkhidmatan */
