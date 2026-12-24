@@ -434,9 +434,9 @@ const HARTANAH = [
     tanah: "22x75",
     pegangan: "Leasehold hingga 2091",
     status: "Lot Bumi, hak milik individu",
-    ringkas: "Teres 2 tingkat unit intermediate dalam kawasan berpagar dan berkawal di Sunway Kayangan, Seksyen U9. Siap diubah suai sepenuhnya dan separa perabot.",
+    ringkas: "Teres 2 tingkat unit intermediate dalam kawasan gated & guarded di Sunway Kayangan, Seksyen U9. Siap diubah suai sepenuhnya dan separa perabot.",
     ciri: [
-      "Berpagar dan berkawal",
+      "Gated & guarded",
       "Separa perabot",
       "Siap diubah suai sepenuhnya",
       "Unit intermediate",
@@ -475,6 +475,90 @@ const HARTANAH = [
       "Awning dapur"
     ],
     gambar: ["rumah4-1.jpg","rumah4-2.jpg","rumah4-3.jpg","rumah4-4.jpg","rumah4-5.jpg","rumah4-6.jpg","rumah4-7.jpg","rumah4-8.jpg","rumah4-9.jpg"]
+  },
+  {
+    tajuk: "Corner Lot Setingkat, Taman Telok, Telok Panglima Garang",
+    jenis: "Teres",
+    lokasi: "Taman Telok, Telok Panglima Garang",
+    negeri: "Selangor",
+    harga: 530000,
+    nego: true,
+    bilik: 5, bilikAir: 3,
+    tanah: "3,466 kps",
+    pegangan: "Freehold",
+    status: "Open title, hak milik individu",
+    ringkas: "Rumah setingkat corner lot yang telah diubah suai, di Taman Telok, Telok Panglima Garang. Freehold dengan hak milik individu.",
+    ciri: [
+      "Corner lot",
+      "Freehold, open title",
+      "Hak milik individu",
+      "5 bilik dan 3 bilik air"
+    ],
+    ubahsuai: [
+      "Awning di porch kereta",
+      "Top meja dapur",
+      "Almari pakaian terbina dalam",
+      "Teralis keselamatan"
+    ],
+    kemudahan: [
+      "SK Telok Panglima Garang (2.2km)",
+      "SMK Telok Panglima Garang (3km)",
+      "Klinik Kesihatan Telok Panglima Garang (750m)",
+      "Hospital Tengku Ampuan Rahimah (17.2km)"
+    ],
+    akses: [
+      "Plaza Tol Telok Panglima Garang (5km)"
+    ],
+    gambar: ["rumah5-1.jpg","rumah5-2.jpg","rumah5-3.jpg","rumah5-4.jpg","rumah5-5.jpg","rumah5-6.jpg","rumah5-7.jpg","rumah5-8.jpg","rumah5-9.jpg","rumah5-10.jpg","rumah5-11.jpg","rumah5-12.jpg"]
+  },
+  {
+    tajuk: "Flat Pendamar A, Taman Pendamar, Port Klang",
+    jenis: "Flat",
+    lokasi: "Taman Pendamar, Port Klang",
+    negeri: "Selangor",
+    harga: 170000,
+    bilik: 3, bilikAir: 2, builtUp: 656,
+    pegangan: "Freehold",
+    status: "Strata sedia, lot bukan Bumi",
+    blok: "Tingkat 8 daripada 9, ada lif",
+    yuran: "RM55 sebulan",
+    ringkas: "Flat kos rendah di Pendamar A, Taman Pendamar, Port Klang. Unit intermediate di tingkat 8 daripada 9, dengan lif. Strata sedia dan freehold.",
+    ciri: [
+      "Flat kos rendah",
+      "Strata sedia",
+      "Unit intermediate",
+      "Ada lif"
+    ],
+    ubahsuai: [
+      "Seluruh unit ditiles",
+      "Siling plaster",
+      "Tandas",
+      "Kabinet dapur"
+    ],
+    gambar: ["rumah6-1.jpg","rumah6-2.jpg","rumah6-3.jpg","rumah6-4.jpg","rumah6-5.jpg","rumah6-6.jpg","rumah6-7.jpg","rumah6-8.jpg"]
+  },
+  {
+    tajuk: "Teres 2 Tingkat Fully Furnished, Taman Muzaffar Heights, Melaka",
+    jenis: "Teres",
+    lokasi: "Taman Muzaffar Heights",
+    negeri: "Melaka",
+    harga: 498000,
+    nego: true,
+    bilik: 4, bilikAir: 3,
+    ringkas: "Teres 2 tingkat fully furnished di Taman Muzaffar Heights, Melaka. Dekorasi moden, ruang dalaman yang luas, dalam kawasan gated & guarded.",
+    ciri: [
+      "Fully furnished",
+      "4 bilik tidur, 3 bilik air dan 1 bilik stor",
+      "Gated & guarded",
+      "Aircond",
+      "Ruang parking yang luas"
+    ],
+    ubahsuai: [
+      "Kabinet dapur dan top meja",
+      "Walk-in wardrobe",
+      "Siling plaster dengan decorative lighting"
+    ],
+    gambar: ["rumah7-1.jpg","rumah7-2.jpg","rumah7-3.jpg","rumah7-4.jpg","rumah7-5.jpg","rumah7-6.jpg","rumah7-7.jpg","rumah7-8.jpg","rumah7-9.jpg","rumah7-10.jpg","rumah7-11.jpg","rumah7-12.jpg","rumah7-13.jpg"]
   }
 ];
 
@@ -599,7 +683,7 @@ function papar() {
         <div class="ciri">
           <span>${ik("katil", "b")} ${h.bilik} bilik</span>
           <span>${ik("mandi", "b")} ${h.bilikAir} bilik air</span>
-          ${h.builtUp ? `<span>${ik("pembaris", "b")} ${h.builtUp.toLocaleString("en-MY")} kps</span>` : (h.tanah ? `<span>${ik("pokok", "b")} Tanah ${h.tanah}</span>` : "")}
+          ${typeof h.builtUp === "number" ? `<span>${ik("pembaris", "b")} ${h.builtUp.toLocaleString("en-MY")} kps</span>` : (h.tanah ? `<span>${ik("pokok", "b")} Tanah ${h.tanah}</span>` : "")}
         </div>
       </div>
     </button>`).join("") :
@@ -649,9 +733,9 @@ function buka(i) {
   const h = HARTANAH[i]; cur = h; galeri = h.gambar || []; pos = 0;
   const spek = [
     ["katil", "Bilik tidur", h.bilik], ["mandi", "Bilik air", h.bilikAir],
-    h.builtUp && ["pembaris", "Keluasan binaan", h.builtUp.toLocaleString("en-MY") + " kps"],
+    h.builtUp && ["pembaris", "Keluasan binaan", typeof h.builtUp === "number" ? h.builtUp.toLocaleString("en-MY") + " kps" : h.builtUp],
     h.tanah && ["pokok", "Saiz tanah", h.tanah],
-    ["fail", "Pegangan", h.pegangan], ["rumah", "Status tanah", h.status],
+    h.pegangan && ["fail", "Pegangan", h.pegangan], h.status && ["rumah", "Status tanah", h.status],
     h.blok && ["rumah", "Blok dan tingkat", h.blok],
     h.yuran && ["tanda", "Yuran penyelenggaraan", h.yuran],
     h.parkir && ["pin", "Parkir", h.parkir]
