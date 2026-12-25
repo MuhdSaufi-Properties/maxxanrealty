@@ -164,6 +164,12 @@
   .g-utama { position: relative; overflow: hidden; border-radius: 24px; background: #111; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
   .g-utama img { width: 100%; height: 100%; object-fit: cover; }
   .g-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .g-utama img { cursor: zoom-in; }
+  #lb { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0,0,0,.95); }
+  #lb[open] { display: flex; align-items: center; justify-content: center; }
+  #lb img { max-width: 100%; max-height: 100%; object-fit: contain; touch-action: pan-y; }
+  #lb .g-nav { position: fixed; } #lb .lb-x { position: fixed; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+  #lb .lb-no { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-size: 14px; opacity: .8; }
   .g-nav.k { left: 12px; } .g-nav.r { right: 12px; }
   .g-thumb { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; }
   .g-thumb button { flex: none; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; opacity: .7; box-shadow: 0 0 0 2px transparent; background: none; }
@@ -338,6 +344,7 @@
 <a class="terapung" id="waTerapung" target="_blank" rel="noopener"><span id="ikWa"></span> WhatsApp</a>
 
 <dialog id="dlg" aria-label="Butiran hartanah"></dialog>
+<dialog id="lb" aria-label="Gambar penuh"><button class="lb-x" onclick="lb.close()" aria-label="Tutup">&times;</button><button class="g-nav k" onclick="tunjuk(pos-1)" aria-label="Gambar sebelum">&lsaquo;</button><img id="lbImg" alt=""><button class="g-nav r" onclick="tunjuk(pos+1)" aria-label="Gambar seterusnya">&rsaquo;</button><div class="lb-no" id="lbNo"></div></dialog>
 
 <script>
 /* ============================================================
@@ -753,14 +760,20 @@ $("burger").addEventListener("click", () => {
 $("menuM").addEventListener("click", e => { if (e.target.tagName === "A") { $("menuM").classList.remove("buka"); $("burger").innerHTML = ik("menu"); } });
 
 /* Dialog butiran, galeri dan kalkulator */
-const dlg = $("dlg");
+const dlg = $("dlg"), lb = $("lb");
 let galeri = [], pos = 0, cur = null;
 function tunjuk(n) {
   if (!galeri.length) return;
   pos = (n + galeri.length) % galeri.length;
   $("gUtama").src = galeri[pos];
+  if (lb.open) { $("lbImg").src = galeri[pos]; $("lbNo").textContent = (pos + 1) + " / " + galeri.length; }
   document.querySelectorAll(".g-thumb button").forEach((t, k) => t.classList.toggle("aktif", k === pos));
 }
+function bukaPenuh() { lb.showModal(); $("lbImg").src = galeri[pos]; $("lbNo").textContent = (pos + 1) + " / " + galeri.length; }
+let sx = null;
+lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 50) tunjuk(pos + (d < 0 ? 1 : -1)); });
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 function kira() {
   const h = cur;
   const dep = +$("kDep").value, kad = +$("kKad").value, thn = +$("kThn").value;
@@ -786,7 +799,7 @@ function buka(i) {
     <div class="dlg-tutup"><button onclick="dlg.close()" aria-label="Tutup">${ik("tutup")}</button></div>
     <div class="dlg-dalam">
       ${galeri.length ? `<div class="galeri">
-        <div class="g-utama"><img id="gUtama" src="${galeri[0]}" alt="Gambar ${h.tajuk}">
+        <div class="g-utama"><img id="gUtama" src="${galeri[0]}" alt="Gambar ${h.tajuk}" onclick="bukaPenuh()">
           ${galeri.length > 1 ? `<button class="g-nav k" onclick="tunjuk(pos-1)" aria-label="Gambar sebelum">‹</button><button class="g-nav r" onclick="tunjuk(pos+1)" aria-label="Gambar seterusnya">›</button>` : ""}
         </div>
         ${galeri.length > 1 ? `<div class="g-thumb">${galeri.map((g, k) => `<button class="${k ? "" : "aktif"}" onclick="tunjuk(${k})" aria-label="Gambar ${k + 1}"><img src="${g}" alt=""></button>`).join("")}</div>` : ""}
@@ -836,7 +849,7 @@ function buka(i) {
 dlg.addEventListener("close", () => { document.body.style.overflow = ""; });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 document.addEventListener("keydown", e => {
-  if (!dlg.open) return;
+  if (!dlg.open && !lb.open) return;
   if (e.key === "ArrowLeft") tunjuk(pos - 1);
   if (e.key === "ArrowRight") tunjuk(pos + 1);
 });
